@@ -42,7 +42,7 @@ jobs:
         id: scan
         uses: ./.github/actions/containerScan
         with:
-          image-ref: ghcr.io/pagopa/${{ github.event.repository.name }}:latest
+          image-ref: ghcr.io/pagopa/${{ github.event.repository.name }}:develop-latest
   SendSlackNotification:
     needs: ScanLatest
     uses: ./.github/workflows/send-notification.yml

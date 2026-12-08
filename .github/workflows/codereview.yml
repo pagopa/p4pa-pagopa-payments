@@ -10,8 +10,8 @@ on:
     paths:
       - 'src/**'
       - 'gradle.lockfile'
-      - 'build.gradle'
-      - 'settings.gradle'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
       - 'gradle/**'
   pull_request:
     types:
@@ -21,8 +21,8 @@ on:
     paths:
       - 'src/**'
       - 'gradle.lockfile'
-      - 'build.gradle'
-      - 'settings.gradle'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
       - 'gradle/**'
 
 permissions:

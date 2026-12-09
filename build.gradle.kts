@@ -30,7 +30,7 @@ java {
 
 tasks.withType<JavaCompile>().configureEach {
   options.encoding = "UTF-8"
-  options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
+  options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xmaxwarns", "-1", "-Xlint:deprecation"))
 }
 
 configurations {

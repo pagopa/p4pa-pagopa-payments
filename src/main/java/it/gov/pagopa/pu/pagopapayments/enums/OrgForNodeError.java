@@ -11,7 +11,7 @@ public enum OrgForNodeError {
   ODP_103(HttpStatus.INTERNAL_SERVER_ERROR, "ODP-103", "PAA_SYSTEM_ERROR Errore generico"),
   ODP_107(HttpStatus.NOT_FOUND, "ODP-107", "PAA_PAGAMENTO_SCONOSCIUTO Errore per pagamento sconosciuto"),
   ODP_108(HttpStatus.CONFLICT, "ODP-108", "PAA_PAGAMENTO_DUPLICATO Errore per pagamento duplicato"),
-  ODP_110(HttpStatus.UNPROCESSABLE_ENTITY, "ODP-110", "PAA_PAGAMENTO_SCADUTO Errore per pagamento scaduto");
+  ODP_110(HttpStatus.UNPROCESSABLE_CONTENT, "ODP-110", "PAA_PAGAMENTO_SCADUTO Errore per pagamento scaduto");
 
   private final HttpStatus httpStatus;
   private final String appErrorCode;

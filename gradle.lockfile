@@ -1,7 +1,7 @@
 # This is a Gradle generated file for dependency locking.
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
-at.yawk.lz4:lz4-java:1.11.2=runtimeClasspath
+at.yawk.lz4:lz4-java:1.11.4=compileClasspath,runtimeClasspath
 biz.aQute.bnd:biz.aQute.bnd.annotation:7.1.0=compileClasspath
 ch.qos.logback:logback-classic:1.6.6=compileClasspath,runtimeClasspath
 ch.qos.logback:logback-core:1.6.6=compileClasspath,runtimeClasspath

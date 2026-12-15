@@ -7,7 +7,7 @@
 <tr><td>Project</td><td>Version</td><td>License</td></tr>
 <tr>
 <td><a href='https://github.com/yawkat/lz4-java'>at.yawk.lz4:lz4-java</a></td>
-<td>1.16.0</td>
+<td>1.11.2</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -72,7 +72,7 @@
 </tr>
 <tr>
 <td><a href='https://square.github.io/okhttp/'>com.squareup.okhttp3:okhttp</a></td>
-<td>4.12.0</td>
+<td>4.12.1</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -127,6 +127,11 @@
 </tr>
 <tr>
 <td><a href='https://www.springwolf.dev'>io.github.springwolf:springwolf-ui</a></td>
+<td>3.0.0</td>
+<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
+</tr>
+<tr>
+<td><a href='https://www.springwolf.dev'>io.github.springwolf:springwolf-web</a></td>
 <td>3.0.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
@@ -332,7 +337,7 @@
 </tr>
 <tr>
 <td><a href='https://commons.apache.org/proper/commons-lang/'>org.apache.commons:commons-lang3</a></td>
-<td>3.22.0</td>
+<td>3.21.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -772,32 +777,32 @@
 </tr>
 <tr>
 <td><a href='https://github.com/spring-cloud/spring-cloud-function/spring-cloud-function-context'>org.springframework.cloud:spring-cloud-function-context</a></td>
-<td>5.0.4</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/spring-cloud/spring-cloud-function/spring-cloud-function-core'>org.springframework.cloud:spring-cloud-function-core</a></td>
-<td>5.0.4</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://projects.spring.io/spring-cloud'>org.springframework.cloud:spring-cloud-starter-stream-kafka</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/spring-cloud/spring-cloud-stream/spring-cloud-stream-core/spring-cloud-stream'>org.springframework.cloud:spring-cloud-stream</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://github.com/spring-cloud/spring-cloud-stream/spring-cloud-stream-binders/spring-cloud-stream-binder-kafka-parent/spring-cloud-stream-binder-kafka'>org.springframework.cloud:spring-cloud-stream-binder-kafka</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
 <td><a href='https://projects.spring.io/spring-cloud'>org.springframework.cloud:spring-cloud-stream-binder-kafka-core</a></td>
-<td>5.0.3</td>
+<td>5.1.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>

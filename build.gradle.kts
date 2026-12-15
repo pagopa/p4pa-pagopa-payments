@@ -75,12 +75,12 @@ val caffeineVersion = "3.3.1"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.16.0"
+val kafkaClientVersion = "4.4.0"
 val springWolfAsyncApiVersion = "3.0.0"
 val springWolfUiAsyncApiVersion = "3.0.0"
 val commonsLang3Version = "3.22.0"
 
-val springCloudDepsVersion = "2025.1.3"
+val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -103,10 +103,20 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-cache")
   implementation("org.springframework.boot:spring-boot-starter-web-services")
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
-    exclude(group = "org.lz4", module = "lz4-java")
-      exclude(group = "org.xerial.snappy", module = "snappy-java")
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
-  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
+  implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-web:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
+  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
+    exclude(group = "org.xerial.snappy", module = "snappy-java")
+  }
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
@@ -119,15 +129,7 @@ dependencies {
   implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5:$httpCoreVersion")
-  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
-  implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
-  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
-  implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
-  implementation("org.apache.ws.xmlschema:xmlschema-core:${xmlSchemaVersion}")
+  implementation("org.apache.ws.xmlschema:xmlschema-core:$xmlSchemaVersion")
 
   // CVE Security dependencies
   implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")

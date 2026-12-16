@@ -106,6 +106,7 @@ dependencies {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
   implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
+    exclude(group = "org.springframework.boot", module = "spring-boot-dependencies")
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
   implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")

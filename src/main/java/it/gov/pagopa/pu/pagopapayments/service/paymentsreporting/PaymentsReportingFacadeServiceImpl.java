@@ -8,8 +8,7 @@ import it.gov.pagopa.pu.pagopapayments.dto.generated.PaymentsReportingIdDTO;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.pagopapayments.mapper.PaymentsReportingMapper;
 import it.gov.pagopa.pu.pagopapayments.service.broker.BrokerRetrieverService;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
@@ -18,7 +17,6 @@ import java.util.Optional;
 
 import static it.gov.pagopa.pu.pagopapayments.mapper.PaymentsReportingMapper.PAYMENTS_REPORTING_FILE_EXTENSION;
 
-@Slf4j
 @Service
 public class PaymentsReportingFacadeServiceImpl implements PaymentsReportingFacadeService {
 

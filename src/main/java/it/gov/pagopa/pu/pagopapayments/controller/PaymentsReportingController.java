@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.pagopapayments.controller;
 import it.gov.pagopa.pu.pagopapayments.controller.generated.PaymentsReportingApi;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.PaymentsReportingIdDTO;
 import it.gov.pagopa.pu.pagopapayments.service.paymentsreporting.PaymentsReportingFacadeService;
-import it.gov.pagopa.pu.pagopapayments.util.SecurityUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.SecurityUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;

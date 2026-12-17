@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.client;
 import it.gov.pagopa.pu.pagopapayments.config.rest.RestTemplateConfig;
 import it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.dto.PaTaxonomyDTO;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.restclient.RestTemplateBuilder;

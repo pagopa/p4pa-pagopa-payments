@@ -5,19 +5,17 @@ import it.gov.pagopa.nodo.gpd.dto.generated.Stamp;
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
 import it.gov.pagopa.pu.pagopapayments.enums.Operation;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.pagopapayments.util.ConversionUtils;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.pagopapayments.util.Utilities;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.pagopapayments.utils.ConversionUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.Utilities;
 import org.apache.commons.lang3.tuple.Pair;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-@Component
-@Slf4j
+@Service
 public class GpdDebtPositionMapper {
   public static final Set<InstallmentStatus> STATUS_TO_SEND_GPD = Set.of(InstallmentStatus.TO_SYNC);
   private static final Set<InstallmentStatus> SYNC_STATUS_TO_DELETE =

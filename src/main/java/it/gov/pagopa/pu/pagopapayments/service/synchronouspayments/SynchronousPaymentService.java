@@ -26,7 +26,7 @@ import org.springframework.util.CollectionUtils;
 import java.util.List;
 import java.util.Objects;
 
-import static it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils.ORDINARY_DEBT_POSITION_ORIGINS;
+import static it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils.ORDINARY_DEBT_POSITION_ORIGINS;
 
 @Service
 @Slf4j

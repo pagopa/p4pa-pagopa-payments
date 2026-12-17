@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.pagopapayments.util;
+package it.gov.pagopa.pu.pagopapayments.utils;
 
 import io.micrometer.common.util.StringUtils;
 import org.junit.jupiter.api.Assertions;

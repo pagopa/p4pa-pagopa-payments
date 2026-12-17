@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.pagopapayments.config.json;
 
 import io.micrometer.common.util.StringUtils;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.ValueDeserializer;

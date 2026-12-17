@@ -3,9 +3,9 @@ package it.gov.pagopa.pu.pagopapayments.mapper;
 import io.micrometer.common.util.StringUtils;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PersonDTO;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.DebtorDTO;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class DebtorMapper {
   private DebtorMapper() {
   }

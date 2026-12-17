@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.pagopapayments.config.json;
 
-import it.gov.pagopa.pu.pagopapayments.util.Constants;
+import it.gov.pagopa.pu.pagopapayments.utils.Constants;
 import org.springframework.context.annotation.Configuration;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;

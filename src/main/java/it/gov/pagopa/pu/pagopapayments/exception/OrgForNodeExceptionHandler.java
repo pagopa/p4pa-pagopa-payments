@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.pagopapayments.exception;
 import it.gov.pagopa.pu.orgfornode.dto.generated.ErrorResponseForNode;
 import it.gov.pagopa.pu.pagopapayments.controller.OrgForNodeRestController;
 import it.gov.pagopa.pu.pagopapayments.enums.OrgForNodeError;
-import it.gov.pagopa.pu.pagopapayments.util.Constants;
+import it.gov.pagopa.pu.pagopapayments.utils.Constants;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.ValidationException;

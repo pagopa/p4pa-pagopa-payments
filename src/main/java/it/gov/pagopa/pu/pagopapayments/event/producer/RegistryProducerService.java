@@ -3,9 +3,9 @@ package it.gov.pagopa.pu.pagopapayments.event.producer;
 import it.gov.pagopa.pu.pagopapayments.event.producer.dto.RegistryEventDTO;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryContextData;
-import it.gov.pagopa.pu.pagopapayments.util.Constants;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.pagopapayments.util.Utilities;
+import it.gov.pagopa.pu.pagopapayments.utils.Constants;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.Utilities;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventCategory;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
@@ -17,14 +17,14 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.support.MessageBuilder;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.Message;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-@Component
+@Service
 @Slf4j
 public class RegistryProducerService {
   public static final String REGISTRY_ORIGIN = "pagopa-payments";

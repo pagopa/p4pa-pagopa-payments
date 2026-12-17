@@ -1,7 +1,5 @@
 package it.gov.pagopa.pu.pagopapayments.registry;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.pagopa_api.pa.pafornode.PaSendRTV2Request;
 import it.gov.pagopa.pagopa_api.pa.pafornode.PaSendRTV2Response;
 import it.gov.pagopa.pu.pagopapayments.event.producer.RegistryProducerService;
@@ -24,6 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.stubbing.Answer;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.client.RestClientResponseException;
+import tools.jackson.databind.ObjectMapper;
 import uk.co.jemos.podam.api.PodamFactory;
 
 import java.nio.charset.StandardCharsets;
@@ -70,7 +69,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_JSON() throws JsonProcessingException {
+  void testProduceRegistryEvent_JSON() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -160,7 +159,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_exposedByPuFalse() throws JsonProcessingException {
+  void testProduceRegistryEvent_exposedByPuFalse() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.ACA_newDebtPosition);
 
@@ -205,7 +204,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_exceptionDuringSerialization() throws JsonProcessingException {
+  void testProduceRegistryEvent_exceptionDuringSerialization() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -248,7 +247,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_NoResponsePayload() throws JsonProcessingException {
+  void testProduceRegistryEvent_NoResponsePayload() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -292,7 +291,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEventWithExtraInfo() throws JsonProcessingException {
+  void testProduceRegistryEventWithExtraInfo() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -348,7 +347,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_withEmptyExtraInfo() throws JsonProcessingException {
+  void testProduceRegistryEvent_withEmptyExtraInfo() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -397,7 +396,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_withEmptyExtraInfo_noResponse() throws JsonProcessingException {
+  void testProduceRegistryEvent_withEmptyExtraInfo_noResponse() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -495,7 +494,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_withExtraInfo_noResponsePayload() throws JsonProcessingException {
+  void testProduceRegistryEvent_withExtraInfo_noResponsePayload() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -546,7 +545,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testProduceRegistryEvent_withJustRequestExtraInfo() throws JsonProcessingException {
+  void testProduceRegistryEvent_withJustRequestExtraInfo() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -597,7 +596,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testExecuteWithException() throws JsonProcessingException {
+  void testExecuteWithException() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -640,7 +639,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testExecuteWithException_handlerReThrowIt() throws JsonProcessingException {
+  void testExecuteWithException_handlerReThrowIt() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -685,7 +684,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testExecuteWithException_noExceptionHandler() throws JsonProcessingException {
+  void testExecuteWithException_noExceptionHandler() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -727,7 +726,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testExecuteWithException_noExceptionHandler_RestClientResponseException() throws JsonProcessingException {
+  void testExecuteWithException_noExceptionHandler_RestClientResponseException() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -773,7 +772,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testExecuteWithException_noExceptionHandler_RestInvokeException() throws JsonProcessingException {
+  void testExecuteWithException_noExceptionHandler_RestInvokeException() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 
@@ -818,7 +817,7 @@ public class RegistryLoggerTest {
   }
 
   @Test
-  void testExceptionDuringEventProducer() throws JsonProcessingException {
+  void testExceptionDuringEventProducer() {
     // Given
     RegistryContextData contextData = buildRegistryContextData(RegistryEventType.PaForNode_paSendRTV2);
 

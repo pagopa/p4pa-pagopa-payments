@@ -1,8 +1,5 @@
 package it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.client;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.dto.PaTaxonomyDTO;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,6 +9,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.web.client.RestTemplate;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -43,10 +43,10 @@ class PagoPaTaxonomyApiClientTest {
   }
 
   @Test
-  void getTaxonomiesThrowsApplicationExceptionOnJsonProcessingException() throws JsonProcessingException {
+  void getTaxonomiesThrowsApplicationExceptionOnJsonProcessingException() {
     // Given
     when(restTemplateMock.getForObject(anyString(), eq(String.class))).thenReturn("invalid json");
-    doThrow(new JsonProcessingException("Error") {}).when(objectMapperMock).readValue(anyString(), any(TypeReference.class));
+    doThrow(new JacksonException("Error") {}).when(objectMapperMock).readValue(anyString(), any(TypeReference.class));
 
     // When & Then
     assertThrows(InvalidValueException.class, () -> pagoPaTaxonomyApiClient.getTaxonomies());
@@ -54,7 +54,7 @@ class PagoPaTaxonomyApiClientTest {
   }
 
   @Test
-  void getTaxonomiesReturnsListOfTaxonomies() throws JsonProcessingException {
+  void getTaxonomiesReturnsListOfTaxonomies() {
     // Given
     String json = "[{\"id\":1}]";
     PaTaxonomyDTO paTaxonomyDTO = PaTaxonomyDTO.builder().id(1L).build();

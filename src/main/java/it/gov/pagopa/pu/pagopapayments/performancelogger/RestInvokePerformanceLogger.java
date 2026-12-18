@@ -9,7 +9,7 @@ import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
 
 /**
- * It will execute {@link PerformanceLogger} on each RestTemplate invocation
+ * It will execute {@link PerformanceLogger} on each RestClient invocation
  */
 public class RestInvokePerformanceLogger implements ClientHttpRequestInterceptor {
 

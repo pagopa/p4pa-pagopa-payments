@@ -7,9 +7,8 @@ import it.gov.pagopa.nodo.fdrorganization.dto.generated.ErrorMessage;
 import it.gov.pagopa.nodo.fdrorganization.dto.generated.ErrorResponse;
 import it.gov.pagopa.pu.pagopapayments.config.rest.HttpClientErrorJsonBodyHandler;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
@@ -26,7 +25,7 @@ public class PaymentsReportingApisHolder {
   private final Map<String, OrganizationsApi> paymentsReportingApisApiMap = new ConcurrentHashMap<>();
 
   public PaymentsReportingApisHolder(
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     PaymentsReportingApiClientConfig clientConfig,
     JsonMapper jsonMapper) {
     this.restTemplate = restTemplateBuilder.build();

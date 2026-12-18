@@ -28,32 +28,28 @@ class FileShareApisHolderTest extends BaseApiHolderTest {
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     apiClientConfig = FileShareApiClientConfig.builder()
       .baseUrl("http://example.com")
       .maxAttempts(3)
+      .printBodyWhenError(true)
       .build();
-    apisHolder = new FileShareApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+    apisHolder = new FileShareApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-    verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getIngestionFlowFileApi(null));
-  }
-
-  @AfterEach
-  void verifyNoMoreInteractions() {
-    Mockito.verifyNoMoreInteractions(
-      restTemplateBuilderMock,
-      restTemplateMock
-    );
+    verifyApplicationNameConfiguration(apisHolder.getIngestionFlowFileApi(null));
   }
 
   @Test
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getIngestionFlowFileApi(accessToken)
-        .uploadIngestionFlowFile(1L, IngestionFlowFileType.PAYMENTS_REPORTING, FileOrigin.PORTAL, "FILENAME", null, Mockito.mock(Resource.class), null),
-      new ParameterizedTypeReference<>() {}
+        .uploadIngestionFlowFile(1L, IngestionFlowFileType.PAYMENTS_REPORTING, FileOrigin.PORTAL, "FILENAME", null, Mockito.mock(Resource.class), null)
+    );
+  }
+
+  @Test
+  void testClientErrorHandling() {
+    assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getIngestionFlowFileApi(accessToken)
+        .uploadIngestionFlowFile(1L, IngestionFlowFileType.PAYMENTS_REPORTING, FileOrigin.PORTAL, "FILENAME", null, Mockito.mock(Resource.class), null)
     );
   }
 
@@ -62,7 +58,6 @@ class FileShareApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getIngestionFlowFileApi(accessToken)
         .uploadIngestionFlowFile(1L, IngestionFlowFileType.PAYMENTS_REPORTING, FileOrigin.PORTAL, "FILENAME", null, Mockito.mock(Resource.class), null),
-      new ParameterizedTypeReference<>() {},
       apisHolder::unload);
   }
 

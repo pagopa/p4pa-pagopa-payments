@@ -362,7 +362,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -402,7 +402,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -437,7 +437,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -478,7 +478,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -512,7 +512,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -551,7 +551,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -592,7 +592,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
     )
   )
 
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -626,7 +626,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -656,7 +656,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "generateSupportingFiles" to "true"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -691,7 +691,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -726,7 +726,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -761,7 +761,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -807,7 +807,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }
@@ -849,7 +849,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "PersonDTO" to "it.gov.pagopa.pu.debtpositions.dto.generated.PersonDTO",
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 
   workerIsolation.set("process")
 }

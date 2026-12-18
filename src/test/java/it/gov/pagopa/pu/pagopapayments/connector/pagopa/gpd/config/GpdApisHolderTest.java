@@ -3,16 +3,10 @@ package it.gov.pagopa.pu.pagopapayments.connector.pagopa.gpd.config;
 import it.gov.pagopa.nodo.gpd.dto.generated.PaymentPositionModelV3;
 import it.gov.pagopa.pu.pagopapayments.config.json.JsonConfig;
 import it.gov.pagopa.pu.pagopapayments.connector.BaseApiHolderTest;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
 
 import static org.mockito.Mockito.when;
 
@@ -29,24 +23,14 @@ class GpdApisHolderTest extends BaseApiHolderTest {
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     apiClientConfig = GpdApiClientConfig.builder()
       .baseUrl("http://example.com")
       .maxAttempts(3)
+      .printBodyWhenError(true)
       .build();
-    apisHolder = new GpdApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+    apisHolder = new GpdApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-    verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getDebtPositionsApiInstallmentsAndPaymentOptionsManagerApi("APIKEY"));
-  }
-
-  @AfterEach
-  void verifyNoMoreInteractions() {
-    Mockito.verifyNoMoreInteractions(
-      restTemplateBuilderMock,
-      restTemplateMock
-    );
+    verifyApplicationNameConfiguration(apisHolder.getDebtPositionsApiInstallmentsAndPaymentOptionsManagerApi("APIKEY"));
   }
 
   @Test
@@ -54,8 +38,15 @@ class GpdApisHolderTest extends BaseApiHolderTest {
     assertRetry(apiClientConfig,
       apiKey ->
         apisHolder.getDebtPositionsApiInstallmentsAndPaymentOptionsManagerApi(apiKey)
-          .createPosition(ORG_FISCAL_CODE, true, null, new PaymentPositionModelV3()),
-      new ParameterizedTypeReference<>() {}
+          .createPosition(ORG_FISCAL_CODE, true, null, new PaymentPositionModelV3())
+    );
+  }
+
+  @Test
+  void testClientErrorHandling() {
+    assertClientErrorTranscodedWithoutRetry(apiKey ->
+        apisHolder.getDebtPositionsApiInstallmentsAndPaymentOptionsManagerApi(apiKey)
+          .createPosition(ORG_FISCAL_CODE, true, null, new PaymentPositionModelV3())
     );
   }
 
@@ -65,8 +56,6 @@ class GpdApisHolderTest extends BaseApiHolderTest {
       apiKey ->
         apisHolder.getDebtPositionsApiInstallmentsAndPaymentOptionsManagerApi(apiKey)
           .createPosition(ORG_FISCAL_CODE, true, null, new PaymentPositionModelV3()),
-      new ParameterizedTypeReference<>() {
-      },
       () -> {
       },
       AUTH_TYPE.API_KEY,

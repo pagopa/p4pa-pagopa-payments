@@ -5,9 +5,8 @@ import it.gov.pagopa.nodo.printpaymentnotice.generated.ApiClient;
 import it.gov.pagopa.nodo.printpaymentnotice.client.generated.NoticeGenerationRequestApisApi;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.ProblemJsonDTO;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
@@ -24,7 +23,7 @@ public class PagopaPrintPaymentNoticeApisHolder {
 
   public PagopaPrintPaymentNoticeApisHolder(
     PagopaPrintPaymentNoticeApiClientConfig clientConfig,
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper){
     this.restTemplate = restTemplateBuilder.build();
     this.clientConfig = clientConfig;

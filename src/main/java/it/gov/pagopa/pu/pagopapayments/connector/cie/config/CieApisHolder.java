@@ -1,15 +1,13 @@
 package it.gov.pagopa.pu.pagopapayments.connector.cie.config;
 
 import it.gov.pagopa.pu.cie.generated.ApiClient;
-import it.gov.pagopa.pu.cie.generated.BaseApi;
 import it.gov.pagopa.pu.cie.client.generated.DebtPositionCieApi;
 import it.gov.pagopa.pu.cie.dto.generated.ErrorDTO;
 import it.gov.pagopa.pu.pagopapayments.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.pagopapayments.connector.cie.mapper.CieErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
@@ -21,18 +19,14 @@ public class CieApisHolder {
 
   public CieApisHolder(
     CieApiClientConfig clientConfig,
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    RestTemplate restTemplate = restTemplateBuilder.build();
-    ApiClient apiClient = new ApiClient(restTemplate);
+    RestClient restClient = clientConfig.buildRestClient(restClientBuilder,
+      new HttpClientErrorJsonBodyHandler<>(jsonMapper, "CIE", ErrorDTO.class, CieErrorDTOMapper::map));
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setBearerToken(bearerTokenHolder::get);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "CIE", clientConfig.isPrintBodyWhenError(),
-      ErrorDTO.class, CieErrorDTOMapper::map)
-    );
 
     this.debtPositionCieApi = new DebtPositionCieApi(apiClient);
   }
@@ -47,7 +41,7 @@ public class CieApisHolder {
     return getApi(accessToken, debtPositionCieApi);
   }
 
-  private <T extends BaseApi> T getApi(String accessToken, T api) {
+  private <T> T getApi(String accessToken, T api) {
     bearerTokenHolder.set(accessToken);
     return api;
   }

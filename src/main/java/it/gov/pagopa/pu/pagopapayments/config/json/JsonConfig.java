@@ -13,6 +13,7 @@ import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.module.SimpleModule;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 
@@ -44,6 +45,7 @@ public class JsonConfig {
     return new SimpleModule()
       .addSerializer(LocalDateTime.class, new LocalDateTimeToOffsetDateTimeSerializer())
       .addDeserializer(LocalDateTime.class, new OffsetDateTimeToLocalDateTimeDeserializer())
-      .addDeserializer(OffsetDateTime.class, new LocalDateTimeToOffsetDateTimeDeserializer());
+      .addDeserializer(OffsetDateTime.class, new LocalDateTimeToOffsetDateTimeDeserializer())
+      .addDeserializer(LocalDate.class, new OffsetDateTimeToLocalDateDeserializer());
   }
 }

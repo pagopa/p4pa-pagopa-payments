@@ -8,12 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class OrganizationApiHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private OrganizationApisHolder apisHolder;
   private OrganizationApiClientConfig apiClientConfig;

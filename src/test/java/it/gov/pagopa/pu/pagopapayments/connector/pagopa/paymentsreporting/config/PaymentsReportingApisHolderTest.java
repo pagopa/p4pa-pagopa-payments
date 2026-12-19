@@ -9,8 +9,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.OffsetDateTime;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class PaymentsReportingApisHolderTest extends BaseApiHolderTest {
 
@@ -27,7 +25,7 @@ class PaymentsReportingApisHolderTest extends BaseApiHolderTest {
       .maxAttempts(3)
       .printBodyWhenError(true)
       .build();
-    apisHolder = new PaymentsReportingApisHolder(restTemplateBuilderMock, apiClientConfig, new JsonConfig().objectMapperJackson3());
+    apisHolder = new PaymentsReportingApisHolder(restClientBuilder, apiClientConfig, new JsonConfig().objectMapperJackson3());
 
     verifyApplicationNameConfiguration(apisHolder.getOrganizationApi("apiKey"));
   }

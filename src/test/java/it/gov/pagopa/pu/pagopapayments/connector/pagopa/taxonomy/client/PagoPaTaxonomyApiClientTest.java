@@ -1,36 +1,30 @@
 package it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.client;
 
+import it.gov.pagopa.pu.pagopapayments.config.json.JsonConfig;
 import it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.dto.PaTaxonomyDTO;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.web.client.RestTemplate;
-import tools.jackson.core.JacksonException;
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
+import org.springframework.test.web.client.ExpectedCount;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.any;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 @ExtendWith(MockitoExtension.class)
 class PagoPaTaxonomyApiClientTest {
 
-  @Mock
-  private RestTemplate restTemplateMock;
-
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
-
-  @Mock
-  private ObjectMapper objectMapperMock;
+  private final RestClient.Builder restClientBuilder = Mockito.spy(RestClient.builder());
+  private final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
 
   private PagoPaTaxonomyApiClient pagoPaTaxonomyApiClient;
 
@@ -38,37 +32,36 @@ class PagoPaTaxonomyApiClientTest {
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    pagoPaTaxonomyApiClient = new PagoPaTaxonomyApiClient(baseUrl, true, restTemplateBuilderMock, objectMapperMock);
+    pagoPaTaxonomyApiClient = new PagoPaTaxonomyApiClient(baseUrl, true, restClientBuilder, new JsonConfig().objectMapperJackson3());
   }
 
   @Test
   void getTaxonomiesThrowsApplicationExceptionOnJsonProcessingException() {
     // Given
-    when(restTemplateMock.getForObject(anyString(), eq(String.class))).thenReturn("invalid json");
-    doThrow(new JacksonException("Error") {}).when(objectMapperMock).readValue(anyString(), any(TypeReference.class));
+    server.expect(ExpectedCount.once(), requestTo(baseUrl))
+      .andRespond(withSuccess("invalid json", org.springframework.http.MediaType.APPLICATION_JSON));
 
     // When & Then
     assertThrows(InvalidValueException.class, () -> pagoPaTaxonomyApiClient.getTaxonomies());
-    verify(restTemplateMock, times(1)).getForObject(baseUrl, String.class);
+    server.verify();
+    Mockito.verify(restClientBuilder).requestInterceptors(any());
   }
 
   @Test
   void getTaxonomiesReturnsListOfTaxonomies() {
     // Given
-    String json = "[{\"id\":1}]";
-    PaTaxonomyDTO paTaxonomyDTO = PaTaxonomyDTO.builder().id(1L).build();
+    String json = "[{\"CODICE TIPO ENTE CREDITORE\":\"03\"}]";
+    PaTaxonomyDTO paTaxonomyDTO = PaTaxonomyDTO.builder().codiceTipoEnte("03").build();
     List<PaTaxonomyDTO> expectedResponse = List.of(paTaxonomyDTO);
-    when(restTemplateMock.getForObject(anyString(), eq(String.class))).thenReturn(json);
-    when(objectMapperMock.readValue(eq(json), any(TypeReference.class))).thenReturn(expectedResponse);
 
-    // When
-    List<PaTaxonomyDTO> actualResponse = pagoPaTaxonomyApiClient.getTaxonomies();
+    server.expect(ExpectedCount.once(), requestTo(baseUrl))
+      .andRespond(withSuccess(json, org.springframework.http.MediaType.APPLICATION_JSON));
 
-    // Then
-    assertEquals(expectedResponse, actualResponse);
-    verify(restTemplateMock, times(1)).getForObject(baseUrl, String.class);
-    verify(objectMapperMock, times(1)).readValue(eq(json), any(TypeReference.class));
+    // When & Then
+    List<PaTaxonomyDTO> result = pagoPaTaxonomyApiClient.getTaxonomies();
+    assertEquals(expectedResponse, result);
+    server.verify();
+    Mockito.verify(restClientBuilder).requestInterceptors(any());
   }
 
 }

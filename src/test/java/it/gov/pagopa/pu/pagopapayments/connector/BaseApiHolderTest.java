@@ -13,6 +13,7 @@ import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.client.response.MockRestResponseCreators;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestClient;
 
 import java.util.ArrayList;
@@ -128,7 +129,7 @@ public abstract class BaseApiHolderTest {
         server.expect(ExpectedCount.times(apiClientConfig.getMaxAttempts()), anything())
           .andRespond(MockRestResponseCreators.withStatus(httpStatus));
 
-        Assertions.assertThrows(RuntimeException.class, () -> apiInvoke.apply("accessToken"), "Unexpected behavior for status " + httpStatus);
+        Assertions.assertThrows(HttpStatusCodeException.class, () -> apiInvoke.apply("accessToken"), "Unexpected behavior for status " + httpStatus);
         server.verify();
         server.reset();
 

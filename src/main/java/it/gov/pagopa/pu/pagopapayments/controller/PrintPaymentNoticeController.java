@@ -7,7 +7,7 @@ import it.gov.pagopa.pu.pagopapayments.dto.generated.GeneratedNoticeMassiveFolde
 import it.gov.pagopa.pu.pagopapayments.dto.generated.NoticeRequestMassiveDTO;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.SignedUrlResultDTO;
 import it.gov.pagopa.pu.pagopapayments.service.printpaymentnotice.GenerateNoticeService;
-import it.gov.pagopa.pu.pagopapayments.util.SecurityUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.SecurityUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;

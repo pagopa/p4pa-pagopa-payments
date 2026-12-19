@@ -13,8 +13,8 @@ import org.springframework.util.CollectionUtils;
 
 import java.util.List;
 
-import static it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils.ORDINARY_DEBT_POSITION_ORIGINS;
-import static it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils.PAID_INSTALLMENT_STATUSES;
+import static it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils.ORDINARY_DEBT_POSITION_ORIGINS;
+import static it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils.PAID_INSTALLMENT_STATUSES;
 
 @Service
 public class PaymentOptionsForNodeService {

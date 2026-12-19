@@ -16,7 +16,7 @@ import it.gov.pagopa.pu.pagopapayments.exception.NotPayableSilActualizedAmountEx
 import it.gov.pagopa.pu.pagopapayments.exception.PagoPaNodeFaultException;
 import it.gov.pagopa.pu.pagopapayments.service.synchronouspayments.SynchronousPaymentService;
 import it.gov.pagopa.pu.pagopapayments.service.synchronouspayments.SynchronousPaymentStatusVerifierService;
-import it.gov.pagopa.pu.pagopapayments.util.TestUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.TestUtils;
 import it.gov.pagopa.pu.pusil.dto.generated.ActualizationResultDTO;
 import it.gov.pagopa.pu.sendnotification.dto.generated.NotificationPriceResponseV23DTO;
 import org.apache.commons.lang3.tuple.Pair;
@@ -33,7 +33,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 
 import java.util.List;
 
-import static it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils.ORDINARY_DEBT_POSITION_ORIGINS;
+import static it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils.ORDINARY_DEBT_POSITION_ORIGINS;
 
 @ExtendWith(MockitoExtension.class)
 class SynchronousPaymentServiceTest {

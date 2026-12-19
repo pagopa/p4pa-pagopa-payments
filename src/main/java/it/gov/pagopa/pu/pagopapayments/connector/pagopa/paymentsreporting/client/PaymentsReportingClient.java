@@ -13,8 +13,8 @@ import it.gov.pagopa.pu.pagopapayments.mapper.PaymentsReportingMapper;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryContextData;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryEventType;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryLogger;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.pagopapayments.util.PageUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.PageUtils;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.tuple.Triple;
@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import static it.gov.pagopa.pu.pagopapayments.util.Constants.INVALID_EC_FISCAL_CODE_ERROR_CODE;
+import static it.gov.pagopa.pu.pagopapayments.utils.Constants.INVALID_EC_FISCAL_CODE_ERROR_CODE;
 
 @Slf4j
 @Service

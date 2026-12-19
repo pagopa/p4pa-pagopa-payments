@@ -12,8 +12,8 @@ import it.gov.pagopa.pu.pagopapayments.connector.workflow.service.WorkflowServic
 import it.gov.pagopa.pu.pagopapayments.enums.PagoPaNodeFaults;
 import it.gov.pagopa.pu.pagopapayments.exception.PagoPaNodeFaultException;
 import it.gov.pagopa.pu.pagopapayments.service.debtposition.cie.CieDebtPositionFacadeService;
-import it.gov.pagopa.pu.pagopapayments.util.Constants;
-import it.gov.pagopa.pu.pagopapayments.util.TestUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.Constants;
+import it.gov.pagopa.pu.pagopapayments.utils.TestUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.tuple.Triple;
 import org.junit.jupiter.api.AfterEach;

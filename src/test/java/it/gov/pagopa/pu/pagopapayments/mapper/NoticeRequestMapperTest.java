@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.pagopapayments.mapper;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
-import it.gov.pagopa.pu.pagopapayments.util.TestUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.TestUtils;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.NoticeDTO;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.NoticeRequestDataDTO;
 import org.junit.jupiter.api.Assertions;

@@ -9,14 +9,12 @@ import it.gov.pagopa.pu.pagopapayments.connector.organization.BrokerService;
 import it.gov.pagopa.pu.pagopapayments.connector.organization.OrganizationService;
 import it.gov.pagopa.pu.pagopapayments.dto.BrokerForNodoPaDTO;
 import it.gov.pagopa.pu.pagopapayments.exception.common.NotFoundException;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
-@Slf4j
 public class BrokerRetrieverService {
 
   private final BrokerService brokerService;

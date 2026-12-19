@@ -5,7 +5,7 @@
 #
 ARG IMAGE="public.ecr.aws/docker/library/eclipse-temurin"
 ARG IMAGE_VERSION="21-alpine-3.24"
-ARG IMAGE_SHA="b78a1d385da875588e21207f07dddf9a1418849971ae857fb24c8f3a7d441a72"
+ARG IMAGE_SHA="c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13"
 ARG APPINSIGHTS_VERSION="3.7.10"
 
 # 🌍 Timezone Configuration

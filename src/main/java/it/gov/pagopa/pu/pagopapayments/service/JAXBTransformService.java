@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.pagopapayments.service;
 
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
 import jakarta.xml.bind.*;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import lombok.extern.slf4j.Slf4j;

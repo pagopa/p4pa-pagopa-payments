@@ -1,14 +1,12 @@
 package it.gov.pagopa.pu.pagopapayments.event.producer;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import it.gov.pagopa.pu.pagopapayments.config.json.JsonConfig;
 import it.gov.pagopa.pu.pagopapayments.dto.PaSendRtDTO;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryEventType;
 import it.gov.pagopa.pu.pagopapayments.event.producer.dto.RegistryEventDTO;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryContextData;
-import it.gov.pagopa.pu.pagopapayments.util.TestUtils;
-import it.gov.pagopa.pu.pagopapayments.util.Utilities;
+import it.gov.pagopa.pu.pagopapayments.utils.TestUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.Utilities;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventCategory;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
@@ -24,6 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.MDC;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.messaging.Message;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.OffsetDateTime;
 
@@ -36,16 +35,11 @@ class RegistryProducerServiceTest {
   private static final String AUX_DIGIT = "3";
 
   private RegistryProducerService registryProducerService;
-  private final ObjectMapper objectMapper;
-
-  public RegistryProducerServiceTest() {
-    this.objectMapper = new ObjectMapper();
-    this.objectMapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
-  }
+  private final ObjectMapper objectMapper =new JsonConfig().objectMapperJackson3();
 
   @BeforeEach
   void setUp() {
-    registryProducerService = new RegistryProducerService(streamBridge, new ObjectMapper(), AUX_DIGIT);
+    registryProducerService = new RegistryProducerService(streamBridge, objectMapper, AUX_DIGIT);
   }
 
   @AfterEach
@@ -55,7 +49,7 @@ class RegistryProducerServiceTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"null", "string", "object"})
-  void whenNotifyPagoPaEventThenSendMessage(String bodyType) throws JsonProcessingException {
+  void whenNotifyPagoPaEventThenSendMessage(String bodyType) {
     // Given
     String orgFiscalCode = "68216521868";
     var eventType = RegistryEventType.PaForNode_paSendRTV2;

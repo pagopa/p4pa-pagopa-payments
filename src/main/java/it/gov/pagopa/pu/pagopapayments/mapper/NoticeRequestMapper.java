@@ -4,11 +4,11 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.CreditorInstitutionDTO;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.NoticeDTO;
 import it.gov.pagopa.nodo.printpaymentnotice.dto.generated.NoticeRequestDataDTO;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import static it.gov.pagopa.pu.pagopapayments.mapper.DebtorMapper.toDebtorDTO;
 
-@Component
+@Service
 public class NoticeRequestMapper {
   private NoticeRequestMapper() {
   }

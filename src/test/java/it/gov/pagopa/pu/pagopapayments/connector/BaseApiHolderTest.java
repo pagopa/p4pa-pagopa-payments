@@ -4,6 +4,7 @@ import it.gov.pagopa.pu.pagopapayments.config.rest.ApiClientConfig;
 import it.gov.pagopa.pu.pagopapayments.config.rest.BodyPrinterWhenErrorInterceptor;
 import it.gov.pagopa.pu.pagopapayments.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.pagopapayments.exception.common.RestInvokeNotFoundException;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
@@ -38,6 +39,13 @@ public abstract class BaseApiHolderTest {
 
   protected final RestClient.Builder restClientBuilder = Mockito.spy(RestClient.builder());
   protected final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
+
+  @AfterEach
+  void clear() {
+    server.verify();
+    server.reset();
+    Mockito.reset(restClientBuilder);
+  }
 
   /**
    * To assert that the applicationName provided to {@link BodyPrinterWhenErrorInterceptor} and {@link HttpClientErrorJsonBodyHandler} matches the package of the connector.

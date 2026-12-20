@@ -102,10 +102,7 @@ public abstract class BaseApiHolderTest {
       .mapToObj(i -> "accessToken" + i)
       .toList();
 
-    accessTokens.forEach(accessToken -> server
-      .expect(ExpectedCount.once(), anything())
-      .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
-      .andRespond(MockRestResponseCreators.withNoContent()));
+    configureServerExpectations(authType, authHeader, accessTokens);
 
     try (ExecutorService executorService = Executors.newFixedThreadPool(10)) {
       executorService.invokeAll(accessTokens.stream()
@@ -123,6 +120,13 @@ public abstract class BaseApiHolderTest {
     apiUnloader.run();
 
     server.verify();
+  }
+
+  protected void configureServerExpectations(AUTH_TYPE authType, String authHeader, List<String> accessTokens) {
+    accessTokens.forEach(accessToken -> server
+      .expect(ExpectedCount.once(), anything())
+      .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
+      .andRespond(MockRestResponseCreators.withNoContent()));
   }
 
   /**

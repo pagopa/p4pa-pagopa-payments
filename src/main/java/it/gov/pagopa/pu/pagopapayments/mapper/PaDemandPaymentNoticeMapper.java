@@ -7,9 +7,9 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.TransferDTO;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
-import it.gov.pagopa.pu.pagopapayments.util.ConversionUtils;
-import it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils;
-import it.gov.pagopa.pu.pagopapayments.util.Utilities;
+import it.gov.pagopa.pu.pagopapayments.utils.ConversionUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.Utilities;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 

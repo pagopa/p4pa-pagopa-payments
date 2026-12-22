@@ -1,36 +1,35 @@
 package it.gov.pagopa.pu.pagopapayments.connector;
 
 import it.gov.pagopa.pu.pagopapayments.config.rest.ApiClientConfig;
+import it.gov.pagopa.pu.pagopapayments.config.rest.BodyPrinterWhenErrorInterceptor;
 import it.gov.pagopa.pu.pagopapayments.config.rest.HttpClientErrorJsonBodyHandler;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.tuple.Pair;
+import it.gov.pagopa.pu.pagopapayments.exception.common.RestInvokeNotFoundException;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
-import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.mock.http.client.MockClientHttpResponse;
-import org.springframework.web.client.*;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.test.web.client.ExpectedCount;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.test.web.client.response.MockRestResponseCreators;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestClient;
 
-import java.net.URI;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
-import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.anything;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
 
-@Slf4j
 public abstract class BaseApiHolderTest {
 
   public enum AUTH_TYPE {
@@ -38,90 +37,76 @@ public abstract class BaseApiHolderTest {
     BEARER
   }
 
-  @Mock
-  protected RestTemplate restTemplateMock;
-  @Mock
-  protected Void voidMock;
+  protected final RestClient.Builder restClientBuilder = Mockito.spy(RestClient.builder());
+  protected final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
 
-  protected void verifyHttpClientErrorJsonBodyHandlerConfiguration(Object api) {
-    @SuppressWarnings("rawtypes")
-    ArgumentCaptor<HttpClientErrorJsonBodyHandler> captor = ArgumentCaptor.forClass(HttpClientErrorJsonBodyHandler.class);
-    verify(restTemplateMock)
-      .setErrorHandler(captor.capture());
+  @AfterEach
+  void clear() {
+    server.verify();
+    server.reset();
+    Mockito.reset(restClientBuilder);
+  }
 
-    HttpClientErrorJsonBodyHandler<?> errorHandler = captor.getValue();
+  /**
+   * To assert that the applicationName provided to {@link BodyPrinterWhenErrorInterceptor} and {@link HttpClientErrorJsonBodyHandler} matches the package of the connector.
+   * It requires the holder to be built with printBodyWhenError enabled.
+   */
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  protected void verifyApplicationNameConfiguration(Object api) {
+    ArgumentCaptor<HttpClientErrorJsonBodyHandler> handlerCaptor = ArgumentCaptor.forClass(HttpClientErrorJsonBodyHandler.class);
+    Mockito.verify(restClientBuilder).defaultStatusHandler(Mockito.eq(HttpClientErrorJsonBodyHandler.HANDLED_STATUS), handlerCaptor.capture());
+    HttpClientErrorJsonBodyHandler<?> errorHandler = handlerCaptor.getValue();
+
+    ArgumentCaptor<Consumer<List<ClientHttpRequestInterceptor>>> interceptorsCaptor = ArgumentCaptor.forClass(Consumer.class);
+    Mockito.verify(restClientBuilder).requestInterceptors(interceptorsCaptor.capture());
+    List<ClientHttpRequestInterceptor> interceptors = new ArrayList<>();
+    interceptorsCaptor.getValue().accept(interceptors);
+    BodyPrinterWhenErrorInterceptor bodyPrinter = interceptors.stream()
+      .filter(BodyPrinterWhenErrorInterceptor.class::isInstance)
+      .map(BodyPrinterWhenErrorInterceptor.class::cast)
+      .findFirst()
+      .orElseThrow(() -> new AssertionError("BodyPrinterWhenErrorInterceptor not configured"));
+
     String apiPackage = api
       .getClass().getPackageName()
       .replace(".client", "")
       .replace(".generated", "");
 
-    Assertions.assertEquals(
-      apiPackage,
-      errorHandler.getErrorDtoClass().getPackageName()
-        .replace(".dto", "")
-        .replace(".generated", "")
-    );
+    if (errorHandler.getErrorDtoClass() != null) {
+      Assertions.assertEquals(
+        apiPackage,
+        errorHandler.getErrorDtoClass().getPackageName()
+          .replace(".dto", "")
+          .replace(".generated", "")
+      );
+    }
 
-    Assertions.assertEquals(
-      apiPackage
-        .replaceFirst("it\\.gov\\.pagopa\\.(pu\\.)?", "")
-        .replace(".", ""),
-      errorHandler.getApplicationName()
-        .toLowerCase()
-        .replace("_","")
-        .replace("-", "")
-    );
+    String expectedApplicationName = apiPackage
+      .replaceFirst("it\\.gov\\.pagopa\\.(pu\\.)?", "")
+      .replace(".", "");
+    for (String applicationName : List.of(errorHandler.getApplicationName(), bodyPrinter.getApplicationName())) {
+      Assertions.assertEquals(
+        expectedApplicationName,
+        applicationName.toLowerCase().replace("_", "").replace("-", "")
+      );
+    }
   }
 
-  protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, ParameterizedTypeReference<T> apiReturnedType, Runnable apiUnloader) throws InterruptedException {
-    assertAuthenticationShouldBeSetInThreadSafeMode(apiInvoke, apiReturnedType, apiUnloader, AUTH_TYPE.BEARER, HttpHeaders.AUTHORIZATION);
+  protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, Runnable apiUnloader) throws InterruptedException {
+    assertAuthenticationShouldBeSetInThreadSafeMode(apiInvoke, apiUnloader, AUTH_TYPE.BEARER, HttpHeaders.AUTHORIZATION);
   }
 
-  @SuppressWarnings("unchecked")
-  protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, ParameterizedTypeReference<T> apiReturnedType, Runnable apiUnloader, AUTH_TYPE authType, String authHeader) throws InterruptedException {
-    // Configuring useCases in a single thread
-    List<Pair<String, T>> useCases = IntStream.rangeClosed(0, 100)
-      .mapToObj(i -> {
-        try {
-          String auth = "auth" + i;
-          String authPrefix = AUTH_TYPE.BEARER.equals(authType) ? "Bearer " : "";
-          T expectedResult =
-            String.class.equals(apiReturnedType.getType()) ? (T) "RESULT"
-              : Integer.class.equals(apiReturnedType.getType()) ? (T) Integer.valueOf(0)
-              : Long.class.equals(apiReturnedType.getType()) ? (T) Long.valueOf(0L)
-              : apiReturnedType.getType().getTypeName().startsWith(List.class.getName()) ? (T) List.of()
-              : Void.class.equals(apiReturnedType.getType()) ? (T) voidMock
-              : "byte[]".equals(apiReturnedType.getType().getTypeName()) ? (T) new byte[0]
-              : (T) mock(Class.forName(apiReturnedType.getType().getTypeName()));
-
-          doReturn(ResponseEntity.ok(expectedResult))
-            .when(restTemplateMock)
-            .exchange(
-              Mockito.argThat(req ->
-                req.getHeaders().getOrDefault(authHeader, Collections.emptyList()).getFirst()
-                  .equals(authPrefix + auth)),
-              Mockito.eq(apiReturnedType));
-          return Pair.of(auth, expectedResult);
-        } catch (Exception e) {
-          throw new IllegalStateException(e);
-        }
-      })
+  @SuppressWarnings("SameParameterValue")
+  protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, Runnable apiUnloader, AUTH_TYPE authType, String authHeader) throws InterruptedException {
+    List<String> accessTokens = IntStream.rangeClosed(0, 100)
+      .mapToObj(i -> "accessToken" + i)
       .toList();
 
+    configureServerExpectations(authType, authHeader, accessTokens);
+
     try (ExecutorService executorService = Executors.newFixedThreadPool(10)) {
-      executorService.invokeAll(useCases.stream()
-          .map(p -> (Callable<?>) () -> {
-            // Given
-            String accessToken = p.getKey();
-            T expectedResult = p.getValue();
-
-            // When
-            T result = apiInvoke.apply(accessToken);
-
-            // Then
-            Assertions.assertSame(expectedResult, result);
-            return true;
-          })
+      executorService.invokeAll(accessTokens.stream()
+          .map(accessToken -> (Callable<?>) () -> apiInvoke.apply(accessToken))
           .toList())
         .forEach(future -> {
           try {
@@ -134,54 +119,54 @@ public abstract class BaseApiHolderTest {
 
     apiUnloader.run();
 
-    verify(restTemplateMock, times(useCases.size()))
-      .exchange(Mockito.any(), Mockito.<ParameterizedTypeReference<?>>any());
+    server.verify();
+  }
+
+  protected void configureServerExpectations(AUTH_TYPE authType, String authHeader, List<String> accessTokens) {
+    accessTokens.forEach(accessToken -> server
+      .expect(ExpectedCount.once(), anything())
+      .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
+      .andRespond(MockRestResponseCreators.withNoContent()));
   }
 
   /**
-   * To assert if the ApiClient is working as expected. Set a test just once per *ApiHolder class (not for each exposed API)
+   * To assert if the retry mechanism is working as expected. Set a test just once per *ApiHolder class (not for each exposed API)
    */
-  protected <T> void assertRetry(ApiClientConfig apiClientConfig, Function<String, T> apiInvoke, ParameterizedTypeReference<T> apiReturnedType) {
+  protected <T> void assertRetry(ApiClientConfig apiClientConfig, Function<String, T> apiInvoke) {
     Assertions.assertTrue(apiClientConfig.getMaxAttempts() > 1, "Please set at least 2 max attempt");
-
-    ResponseErrorHandler errorHandler = Mockito.mockingDetails(restTemplateMock)
-      .getInvocations()
-      .stream()
-      .filter(i -> i.getMethod().getName().equals("setErrorHandler"))
-      .map(i -> (ResponseErrorHandler) i.getArgument(0))
-      .findFirst()
-      .orElse(null);
 
     for (HttpStatus httpStatus : HttpStatus.values()) {
       if (httpStatus.is5xxServerError() || httpStatus.isSameCodeAs(HttpStatus.TOO_MANY_REQUESTS)) {
-        HttpStatusCodeException exception = httpStatus.is5xxServerError()
-          ? new HttpServerErrorException(httpStatus)
-          : new HttpClientErrorException(httpStatus);
+        // always failing: all the attempts should be performed
+        server.expect(ExpectedCount.times(apiClientConfig.getMaxAttempts()), anything())
+          .andRespond(MockRestResponseCreators.withStatus(httpStatus));
 
-        Mockito.doAnswer(i -> {
-            if (errorHandler != null) {
-              errorHandler.handleError(URI.create("http://example.com"), HttpMethod.GET, new MockClientHttpResponse(new byte[0], httpStatus));
-              return null;
-            } else {
-              throw exception;
-            }
-          })
-          .when(restTemplateMock)
-          .exchange(
-            Mockito.any(),
-            Mockito.eq(apiReturnedType));
+        Assertions.assertThrows(HttpStatusCodeException.class, () -> apiInvoke.apply("accessToken"), "Unexpected behavior for status " + httpStatus);
+        server.verify();
+        server.reset();
 
-        Assertions.assertThrows(RuntimeException.class, () -> apiInvoke.apply("accessToken"));
+        // failing just once: it should recover
+        server.expect(ExpectedCount.once(), anything())
+          .andRespond(MockRestResponseCreators.withStatus(httpStatus));
+        server.expect(ExpectedCount.once(), anything())
+          .andRespond(MockRestResponseCreators.withNoContent());
 
-        try {
-          verify(restTemplateMock, times(apiClientConfig.getMaxAttempts()))
-            .exchange(Mockito.any(), Mockito.eq(apiReturnedType));
-          Mockito.clearInvocations(restTemplateMock);
-        } catch (Throwable e) {
-          log.error("Error occurred verifying retry for httpStatus {}: {}", httpStatus, e.getMessage());
-          throw e;
-        }
+        Assertions.assertDoesNotThrow(() -> apiInvoke.apply("accessToken"), "Unexpected behavior for status " + httpStatus);
+        server.verify();
+        server.reset();
       }
     }
+  }
+
+  /**
+   * To assert that 4xx errors (except 429) are not retried and are transcoded by the configured error handler
+   */
+  protected <T> void assertClientErrorTranscodedWithoutRetry(Function<String, T> apiInvoke) {
+    server.expect(ExpectedCount.once(), anything())
+      .andRespond(MockRestResponseCreators.withStatus(HttpStatus.NOT_FOUND));
+
+    Assertions.assertThrows(RestInvokeNotFoundException.class, () -> apiInvoke.apply("accessToken"));
+    server.verify();
+    server.reset();
   }
 }

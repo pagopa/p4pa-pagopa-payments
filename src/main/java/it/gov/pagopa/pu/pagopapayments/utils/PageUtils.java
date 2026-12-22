@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.pagopapayments.util;
+package it.gov.pagopa.pu.pagopapayments.utils;
 
 import java.util.ArrayList;
 import java.util.Collections;

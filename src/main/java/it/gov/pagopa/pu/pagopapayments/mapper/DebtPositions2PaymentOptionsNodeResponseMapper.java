@@ -3,17 +3,17 @@ package it.gov.pagopa.pu.pagopapayments.mapper;
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.orgfornode.dto.generated.*;
-import it.gov.pagopa.pu.pagopapayments.util.ConversionUtils;
-import it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils;
-import org.springframework.stereotype.Component;
+import it.gov.pagopa.pu.pagopapayments.utils.ConversionUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-import static it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils.*;
+import static it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils.*;
 
-@Component
+@Service
 public class DebtPositions2PaymentOptionsNodeResponseMapper {
 
   public PaymentOptionsResponseForNode mapToResponse(DebtPositionDTO dp, Organization organization) {

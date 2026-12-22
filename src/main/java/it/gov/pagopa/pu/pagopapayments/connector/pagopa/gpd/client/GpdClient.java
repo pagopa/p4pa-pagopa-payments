@@ -6,7 +6,7 @@ import it.gov.pagopa.pu.pagopapayments.connector.pagopa.gpd.config.GpdApisHolder
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryContextData;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryEventType;
 import it.gov.pagopa.pu.pagopapayments.registry.RegistryLogger;
-import it.gov.pagopa.pu.pagopapayments.util.Utilities;
+import it.gov.pagopa.pu.pagopapayments.utils.Utilities;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
 import org.apache.commons.lang3.tuple.Triple;
 

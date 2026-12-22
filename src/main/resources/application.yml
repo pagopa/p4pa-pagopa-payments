@@ -35,8 +35,9 @@ spring:
             session.timeout.ms: "\${KAFKA_CONFIG_SESSION_TIMEOUT_MS:30000}"
             request.timeout.ms: "\${KAFKA_CONFIG_REQUEST_TIMEOUT_MS:60000}"
             metadata.max.age.ms: "\${KAFKA_CONFIG_METADATA_MAX_AGE:180000}"
-            sasl.mechanism: "\${KAFKA_CONFIG_SASL_MECHANISM:}"
-            security.protocol: "\${KAFKA_CONFIG_SECURITY_PROTOCOL:}"
+            metadata.cluster.check.enable: "\${KAFKA_CONFIG_METADATA_CLUSTER_CHECK_ENABLED:false}"
+            sasl.mechanism: "\${KAFKA_CONFIG_SASL_MECHANISM:PLAIN}"
+            security.protocol: "\${KAFKA_CONFIG_SECURITY_PROTOCOL:SASL_SSL}"
             max.request.size: "\${KAFKA_CONFIG_MAX_REQUEST_SIZE:1000000}"
         binders:
           registryProducer-out-0:

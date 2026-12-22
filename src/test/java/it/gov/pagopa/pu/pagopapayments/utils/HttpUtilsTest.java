@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.pagopapayments.util;
+package it.gov.pagopa.pu.pagopapayments.utils;
 
 import it.gov.pagopa.pu.pagopapayments.config.rest.HttpClientConfig;
 import org.apache.hc.client5.http.HttpRoute;

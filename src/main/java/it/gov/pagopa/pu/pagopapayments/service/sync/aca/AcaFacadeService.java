@@ -12,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.stereotype.Service;
 
-import static it.gov.pagopa.pu.pagopapayments.util.DebtPositionUtils.ACA_EXCLUDED_ORIGINS;
+import static it.gov.pagopa.pu.pagopapayments.utils.DebtPositionUtils.ACA_EXCLUDED_ORIGINS;
 
 @Service
 @Slf4j

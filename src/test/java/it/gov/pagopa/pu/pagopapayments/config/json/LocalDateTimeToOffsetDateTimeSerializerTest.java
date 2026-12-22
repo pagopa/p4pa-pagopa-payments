@@ -1,51 +1,40 @@
 package it.gov.pagopa.pu.pagopapayments.config.json;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
+import tools.jackson.core.JsonGenerator;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.TimeZone;
+import java.time.OffsetDateTime;
 
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-
-@ExtendWith(MockitoExtension.class)
 class LocalDateTimeToOffsetDateTimeSerializerTest {
 
-  @Mock
-  private JsonGenerator jsonGenerator;
+  private final LocalDateTimeToOffsetDateTimeSerializer serializer = new LocalDateTimeToOffsetDateTimeSerializer();
 
-  @Mock
-  private SerializerProvider serializerProvider;
+  @Test
+  void whenDeserializeThenCallHandler(){
+    try(MockedStatic<LocalDateTimeToOffsetDateTimeSerializer> serializerStatic = Mockito.mockStatic(LocalDateTimeToOffsetDateTimeSerializer.class)){
+      LocalDateTime value = LocalDateTime.now();
+      OffsetDateTime expectedResult = OffsetDateTime.now();
+      JsonGenerator gen = Mockito.mock(JsonGenerator.class);
 
-  private LocalDateTimeToOffsetDateTimeSerializer dateTimeSerializer;
+      serializerStatic.when(()-> LocalDateTimeToOffsetDateTimeSerializer.convertToOffsetDateTime(value))
+          .thenReturn(expectedResult);
 
-  @BeforeEach
-  void setUp() {
-    dateTimeSerializer = new LocalDateTimeToOffsetDateTimeSerializer();
+      serializer.serialize(value, gen, null);
+
+      Mockito.verify(gen)
+        .writeString(expectedResult.toString());
+    }
   }
 
   @Test
-  void testDateSerializer() throws IOException {
-    LocalDateTime localDateTime = LocalDateTime.of(2025, 1, 16, 9, 15, 20);
+  void givenNullWhenDeserializeThenDoNothing(){
+    JsonGenerator gen = Mockito.mock(JsonGenerator.class);
 
-    TimeZone.setDefault(TimeZone.getTimeZone("Europe/Rome"));
+    serializer.serialize(null, gen, null);
 
-    dateTimeSerializer.serialize(localDateTime, jsonGenerator, serializerProvider);
-
-    verify(jsonGenerator).writeString("2025-01-16T09:15:20+01:00");
-  }
-
-  @Test
-  void testNullDateSerializer() throws IOException {
-    dateTimeSerializer.serialize(null, jsonGenerator, serializerProvider);
-
-    verifyNoInteractions(jsonGenerator);
+    Mockito.verifyNoInteractions(gen);
   }
 }

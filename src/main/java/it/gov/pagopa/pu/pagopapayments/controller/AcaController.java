@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.pagopapayments.controller;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.pagopapayments.controller.generated.AcaApi;
 import it.gov.pagopa.pu.pagopapayments.service.sync.aca.AcaFacadeService;
-import it.gov.pagopa.pu.pagopapayments.util.SecurityUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.SecurityUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;

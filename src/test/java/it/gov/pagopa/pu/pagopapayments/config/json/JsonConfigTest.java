@@ -3,9 +3,7 @@ package it.gov.pagopa.pu.pagopapayments.config.json;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import it.gov.pagopa.pu.pagopapayments.util.TestUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.TestUtils;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,8 +22,7 @@ class JsonConfigTest {
 
   private final JsonConfig jsonConfig = new JsonConfig();
 
-  private final ObjectMapper j2ObjectMapper = jsonConfig.objectMapper();
-  private final JsonMapper j3JsonMapper = jsonConfig.objectMapperJackson3();
+  private final JsonMapper jsonMapper = jsonConfig.objectMapperJackson3();
 
   @Data
   @NoArgsConstructor(onConstructor_ = @JsonCreator)
@@ -52,7 +49,7 @@ class JsonConfigTest {
   @NoArgsConstructor
   @AllArgsConstructor
   @JsonUnknownPropertiesNotAllowed
-  public static class SampleUknownFieldsNotAllowedDTO {
+  public static class SampleUnknownFieldsNotAllowedDTO {
     private String name;
   }
 
@@ -62,31 +59,7 @@ class JsonConfigTest {
   }
 
   @Test
-  void testJackson2Jackson3ConfigurationAlignment() throws JsonProcessingException {
-    // Given
-    SampleDTO dto = new SampleDTO();
-    dto.setName("NAME");
-    dto.setValue(42);
-    dto.setDateTime(LocalDateTime.now());
-    dto.setOffsetDateTime(OffsetDateTime.now());
-
-    // When
-    String j2Serialized = j2ObjectMapper.writeValueAsString(dto);
-    String j3Serialized = j3JsonMapper.writeValueAsString(dto);
-
-    // Then
-    Assertions.assertEquals(j2Serialized, j3Serialized);
-
-    // When deserialized
-    SampleDTO j2Deserialized = j2ObjectMapper.readValue(j2Serialized, SampleDTO.class);
-    SampleDTO j3Deserialized = j3JsonMapper.readValue(j2Serialized, SampleDTO.class);
-
-    Assertions.assertEquals(dto, j2Deserialized);
-    Assertions.assertEquals(dto, j3Deserialized);
-  }
-
-  @Test
-  void testDateConversionsAndImplicitSet() throws JsonProcessingException {
+  void testDateConversionsAndImplicitSet() {
     // Given
     String json = """
       {
@@ -106,38 +79,33 @@ class JsonConfigTest {
     expectedResult.setImplicitField(expectedResult.getName());
 
     // When
-    SampleDTO j2Deserialized = j2ObjectMapper.readValue(json, SampleDTO.class);
-    SampleDTO j3Deserialized = j3JsonMapper.readValue(json, SampleDTO.class);
+    SampleDTO deserialized = jsonMapper.readValue(json, SampleDTO.class);
 
     // Then
-    Assertions.assertEquals(expectedResult, j2Deserialized);
-    Assertions.assertEquals(expectedResult, j3Deserialized);
+    Assertions.assertEquals(expectedResult, deserialized);
   }
 
   @Test
-  void testJsonUnknownPropertiesNotAllowed() throws JsonProcessingException {
+  void testJsonUnknownPropertiesNotAllowed() {
     String validJson = "{\"name\":\"PROVA\"}";
-    SampleUknownFieldsNotAllowedDTO expectedValidResult = new SampleUknownFieldsNotAllowedDTO("PROVA");
+    SampleUnknownFieldsNotAllowedDTO expectedValidResult = new SampleUnknownFieldsNotAllowedDTO("PROVA");
 
     String invalidJson = "{\"UNKNOWNFIELD\":\"PROVA\"}";
 
-    SampleUknownFieldsNotAllowedDTO validDto = j3JsonMapper.readValue(validJson, SampleUknownFieldsNotAllowedDTO.class);
+    SampleUnknownFieldsNotAllowedDTO validDto = jsonMapper.readValue(validJson, SampleUnknownFieldsNotAllowedDTO.class);
     Assertions.assertEquals(
       expectedValidResult,
       validDto
     );
-    validDto = j2ObjectMapper.readValue(validJson, SampleUknownFieldsNotAllowedDTO.class);
+    validDto = jsonMapper.readValue(validJson, SampleUnknownFieldsNotAllowedDTO.class);
     Assertions.assertEquals(
       expectedValidResult,
       validDto
     );
 
     Assertions.assertThrows(UnrecognizedPropertyException.class, () ->
-      j3JsonMapper.readValue(invalidJson, SampleUknownFieldsNotAllowedDTO.class));
-    Assertions.assertThrows(com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException.class, () ->
-      j2ObjectMapper.readValue(invalidJson, SampleUknownFieldsNotAllowedDTO.class));
+      jsonMapper.readValue(invalidJson, SampleUnknownFieldsNotAllowedDTO.class));
 
-    j3JsonMapper.readValue(invalidJson, SampleDTO.class);
-    j2ObjectMapper.readValue(invalidJson, SampleDTO.class);
+    jsonMapper.readValue(invalidJson, SampleDTO.class);
   }
 }

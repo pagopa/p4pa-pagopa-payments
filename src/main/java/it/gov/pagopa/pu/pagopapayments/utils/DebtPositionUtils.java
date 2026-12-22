@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.pagopapayments.util;
+package it.gov.pagopa.pu.pagopapayments.utils;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;

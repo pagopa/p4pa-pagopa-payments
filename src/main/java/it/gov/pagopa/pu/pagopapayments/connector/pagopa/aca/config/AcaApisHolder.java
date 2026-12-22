@@ -4,27 +4,22 @@ import it.gov.pagopa.pu.aca.client.generated.DebtPositionsApiApi;
 import it.gov.pagopa.pu.aca.dto.generated.ProblemJson;
 import it.gov.pagopa.pu.aca.generated.ApiClient;
 import it.gov.pagopa.pu.pagopapayments.config.rest.HttpClientErrorJsonBodyHandler;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
-@Slf4j
 public class AcaApisHolder {
   private final AcaApiClientConfig clientConfig;
-  private final RestTemplate restTemplate;
+  private final RestClient restClient;
   private final Map<String, DebtPositionsApiApi> apiMap = new ConcurrentHashMap<>();
 
-  public AcaApisHolder(AcaApiClientConfig clientConfig, RestTemplateBuilder restTemplateBuilder, JsonMapper jsonMapper) {
+  public AcaApisHolder(AcaApiClientConfig clientConfig, RestClient.Builder restClientBuilder, JsonMapper jsonMapper) {
     this.clientConfig = clientConfig;
-    this.restTemplate = restTemplateBuilder.build();
-
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "ACA", clientConfig.isPrintBodyWhenError(),
+    this.restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "ACA",
       ProblemJson.class, null, ProblemJson::getDetail));
   }
 
@@ -34,11 +29,9 @@ public class AcaApisHolder {
   }
 
   private ApiClient buildApiClient(String apiKey) {
-    ApiClient apiClient = new ApiClient(restTemplate);
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setApiKey(apiKey);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
     return apiClient;
   }
 }

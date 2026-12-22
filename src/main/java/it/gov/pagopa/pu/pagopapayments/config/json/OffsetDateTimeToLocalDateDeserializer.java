@@ -1,19 +1,19 @@
 package it.gov.pagopa.pu.pagopapayments.config.json;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.context.annotation.Configuration;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public class OffsetDateTimeToLocalDateDeserializer extends JsonDeserializer<LocalDate> {
+@Configuration
+public class OffsetDateTimeToLocalDateDeserializer extends ValueDeserializer<LocalDate> {
   @Override
-  public LocalDate deserialize(JsonParser p, DeserializationContext ctxt) throws IOException  {
-    String dateStr = p.getValueAsString();
-    return parse(dateStr);
+  public LocalDate deserialize(JsonParser p, DeserializationContext ctxt) {
+    return parse(p.getValueAsString());
   }
 
   public static LocalDate parse(String dateString) {

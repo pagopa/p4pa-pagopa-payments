@@ -8,18 +8,16 @@ import it.gov.pagopa.pagopa_api.xsd.common_types.v1_0.CtMetadata;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptTransferDTO;
 import it.gov.pagopa.pu.pagopapayments.dto.PaSendRtDTO;
 import it.gov.pagopa.pu.pagopapayments.service.JAXBTransformService;
-import it.gov.pagopa.pu.pagopapayments.util.Utilities;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.pagopapayments.utils.Utilities;
 import org.apache.hc.client5.http.utils.Base64;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@Component
-@Slf4j
+@Service
 public class PaSendRTMapper {
 
   private final JAXBTransformService jaxbTransformService;

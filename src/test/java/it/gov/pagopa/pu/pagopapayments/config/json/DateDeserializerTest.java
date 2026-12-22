@@ -1,11 +1,10 @@
 package it.gov.pagopa.pu.pagopapayments.config.json;
 
-import com.fasterxml.jackson.core.JsonParser;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.JsonParser;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -19,7 +18,7 @@ class DateDeserializerTest {
   private final DateDeserializer deserializer = new DateDeserializer();
 
   @Test
-  void givenValidDateWhenDeserializeThenOk() throws IOException {
+  void givenValidDateWhenDeserializeThenOk() {
     // Given
     Date expectedResult = Date.from(LocalDate.now()
       .atStartOfDay(ZoneId.systemDefault())
@@ -38,7 +37,7 @@ class DateDeserializerTest {
   }
 
   @Test
-  void givenInvalidDateWhenDeserializeThenInvalidValueException() throws IOException {
+  void givenInvalidDateWhenDeserializeThenInvalidValueException() {
     // Given
     Date date = Date.from(LocalDate.now()
       .atStartOfDay(ZoneId.systemDefault())
@@ -54,7 +53,7 @@ class DateDeserializerTest {
   }
 
   @Test
-  void givenEmptyStringWhenThenNull() throws IOException {
+  void givenEmptyStringWhenThenNull() {
     // Given
     JsonParser parser = mock(JsonParser.class);
     when(parser.getValueAsString())
@@ -68,7 +67,7 @@ class DateDeserializerTest {
   }
 
   @Test
-  void givenNullStringWhenThenNull() throws IOException {
+  void givenNullStringWhenThenNull() {
     // Given
     JsonParser parser = mock(JsonParser.class);
     when(parser.getValueAsString())

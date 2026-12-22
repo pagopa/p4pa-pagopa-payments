@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.pagopapayments.config;
 
-import it.gov.pagopa.pu.pagopapayments.util.UtilitiesTest;
+import it.gov.pagopa.pu.pagopapayments.utils.UtilitiesTest;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

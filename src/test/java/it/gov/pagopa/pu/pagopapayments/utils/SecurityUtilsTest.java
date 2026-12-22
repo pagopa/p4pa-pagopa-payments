@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.pagopapayments.util;
+package it.gov.pagopa.pu.pagopapayments.utils;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;

@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.mapper;
 
 import it.gov.pagopa.pu.pagopapayments.connector.pagopa.taxonomy.dto.PaTaxonomyDTO;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.TaxonomyDTO;
-import it.gov.pagopa.pu.pagopapayments.util.ConversionUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.ConversionUtils;
 
 public class PaTaxonomyMapper {
 

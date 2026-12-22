@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.pagopapayments.util;
+package it.gov.pagopa.pu.pagopapayments.utils;
 
 import jakarta.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;

@@ -1,23 +1,22 @@
 package it.gov.pagopa.pu.pagopapayments.config.json;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
 import io.micrometer.common.util.StringUtils;
 import it.gov.pagopa.pu.pagopapayments.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.pagopapayments.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.pagopapayments.utils.ErrorCodeConstants;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
 
-import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class DateDeserializer extends JsonDeserializer<Date> {
+public class DateDeserializer extends ValueDeserializer<Date> {
 
   private final SimpleDateFormat italianDateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
   @Override
-  public Date deserialize(JsonParser p, DeserializationContext ctx) throws IOException {
+  public Date deserialize(JsonParser p, DeserializationContext ctx) {
     String dateStr = p.getValueAsString();
 
     if (StringUtils.isBlank(dateStr) || dateStr.equals("-")) {

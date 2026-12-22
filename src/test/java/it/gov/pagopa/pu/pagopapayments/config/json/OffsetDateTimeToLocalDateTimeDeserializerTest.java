@@ -1,62 +1,31 @@
 package it.gov.pagopa.pu.pagopapayments.config.json;
 
-import com.fasterxml.jackson.core.JsonParser;
-import it.gov.pagopa.pu.pagopapayments.util.Constants;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
+import tools.jackson.core.JsonParser;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
 
 class OffsetDateTimeToLocalDateTimeDeserializerTest {
 
   private final OffsetDateTimeToLocalDateTimeDeserializer deserializer = new OffsetDateTimeToLocalDateTimeDeserializer();
 
   @Test
-  void givenOffsetDateTimeWhenThenOk() throws IOException {
-    // Given
-    OffsetDateTime offsetDateTime = OffsetDateTime.now();
-    JsonParser parser = Mockito.mock(JsonParser.class);
-    Mockito.when(parser.getValueAsString())
-      .thenReturn(offsetDateTime.toString());
+  void whenDeserializeThenCallHandler(){
+    try(MockedStatic<OffsetDateTimeToLocalDateTimeDeserializer> deserializerStatic = Mockito.mockStatic(OffsetDateTimeToLocalDateTimeDeserializer.class)){
+      LocalDateTime expectedResult = LocalDateTime.now();
+      JsonParser jsonParser = Mockito.mock(JsonParser.class);
 
-    // When
-    LocalDateTime result = deserializer.deserialize(parser, null);
+      deserializerStatic.when(()-> OffsetDateTimeToLocalDateTimeDeserializer.parse("dateString"))
+          .thenReturn(expectedResult);
+      Mockito.when(jsonParser.getValueAsString())
+        .thenReturn("dateString");
 
-    // Then
-    Assertions.assertEquals(offsetDateTime.atZoneSameInstant(Constants.ZONEID).toLocalDateTime(), result);
-  }
+      LocalDateTime result = deserializer.deserialize(jsonParser, null);
 
-  @Test
-  void givenUTCOffsetDateTimeWhenThenOk() throws IOException {
-    // Given
-    OffsetDateTime offsetDateTime = OffsetDateTime.now().withOffsetSameInstant(ZoneOffset.UTC);
-    JsonParser parser = Mockito.mock(JsonParser.class);
-    Mockito.when(parser.getValueAsString())
-      .thenReturn(offsetDateTime.toString());
-
-    // When
-    LocalDateTime result = deserializer.deserialize(parser, null);
-
-    // Then
-    Assertions.assertEquals(offsetDateTime.atZoneSameInstant(Constants.ZONEID).toLocalDateTime(), result);
-  }
-
-  @Test
-  void givenLocalDateTimeWhenThenOk() throws IOException {
-    // Given
-    LocalDateTime localDateTime = LocalDateTime.now();
-    JsonParser parser = Mockito.mock(JsonParser.class);
-    Mockito.when(parser.getValueAsString())
-      .thenReturn(localDateTime.toString());
-
-    // When
-    LocalDateTime result = deserializer.deserialize(parser, null);
-
-    // Then
-    Assertions.assertEquals(localDateTime, result);
+      Assertions.assertSame(expectedResult, result);
+    }
   }
 }

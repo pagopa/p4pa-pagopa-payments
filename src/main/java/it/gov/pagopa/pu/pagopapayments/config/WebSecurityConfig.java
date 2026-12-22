@@ -2,8 +2,8 @@ package it.gov.pagopa.pu.pagopapayments.config;
 
 import com.nimbusds.jose.JOSEObjectType;
 import com.nimbusds.jose.proc.DefaultJOSEObjectTypeVerifier;
-import it.gov.pagopa.pu.pagopapayments.util.CertUtils;
-import it.gov.pagopa.pu.pagopapayments.util.SecurityUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.CertUtils;
+import it.gov.pagopa.pu.pagopapayments.utils.SecurityUtils;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

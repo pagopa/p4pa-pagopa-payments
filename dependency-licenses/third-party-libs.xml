@@ -56,18 +56,23 @@
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
-<td><a href='https://square.github.io/okhttp/'>com.squareup.okhttp3:okhttp</a></td>
-<td>4.12.1</td>
+<td><a href='https://lysine.dev/okhttp/'>com.squareup.okhttp3:okhttp</a></td>
+<td>5.5.1</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
-<td><a href='https://github.com/square/okio/'>com.squareup.okio:okio</a></td>
-<td>3.6.0</td>
+<td><a href='https://lysine.dev/okhttp/'>com.squareup.okhttp3:okhttp-jvm</a></td>
+<td>5.5.1</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
-<td><a href='https://github.com/square/okio/'>com.squareup.okio:okio-jvm</a></td>
-<td>3.6.0</td>
+<td><a href='https://github.com/lysine-dev/okio/'>com.squareup.okio:okio</a></td>
+<td>3.18.1</td>
+<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
+</tr>
+<tr>
+<td><a href='https://github.com/lysine-dev/okio/'>com.squareup.okio:okio-jvm</a></td>
+<td>3.18.1</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
@@ -426,21 +431,6 @@
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
-<td><a href='https://kotlinlang.org/'>org.jetbrains.kotlin:kotlin-stdlib-common</a></td>
-<td>2.4.21</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://kotlinlang.org/'>org.jetbrains.kotlin:kotlin-stdlib-jdk7</a></td>
-<td>2.4.21</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
-<td><a href='https://kotlinlang.org/'>org.jetbrains.kotlin:kotlin-stdlib-jdk8</a></td>
-<td>2.4.21</td>
-<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
-</tr>
-<tr>
 <td><a href='https://jspecify.dev/docs/start-here'>org.jspecify:jspecify</a></td>
 <td>1.0.1</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
@@ -758,6 +748,11 @@
 <tr>
 <td><a href='https://spring.io/projects/spring-boot'>org.springframework.boot:spring-boot-webservices</a></td>
 <td>4.2.1</td>
+<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
+</tr>
+<tr>
+<td><a href='https://spring.io/projects/spring-cloud'>org.springframework.cloud:spring-cloud-dependencies</a></td>
+<td>2026.0.0</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
